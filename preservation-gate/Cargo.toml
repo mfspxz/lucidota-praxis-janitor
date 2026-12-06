@@ -1,0 +1,21 @@
+[package]
+name = "preservation-gate"
+version = "0.1.0"
+edition = "2021"
+description = "Deterministic preservation gate: DestructionRequest -> single-use digest-bound PERMIT or REFUSE, per PRESERVATION-INVARIANT.md"
+license = "LicenseRef-Estate-Internal"
+
+# Zero dependencies by design: the crate must build offline with an empty
+# cargo registry (operator order, 2026-12-01). SHA-256/SHA-512 and Ed25519
+# verification are implemented in-crate from their public specifications.
+
+[lib]
+name = "preservation_gate"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pgate"
+path = "src/bin/pgate.rs"
+
+[profile.release]
+opt-level = 2

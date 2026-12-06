@@ -1,0 +1,56 @@
+{
+  "checked_ts": "2026-12-06T00:55:32Z",
+  "directive": "~/workspace/praxis-janitor/OPERATION-DOOMSDAY-DIRECTIVE.md",
+  "directive_sha256": "321ee3fd4c913a96b148599b6de0af92f6527d284dd3bf13c239cd475814e87a",
+  "programmes": [
+    {
+      "programme": "louisiana",
+      "state": "PENDING",
+      "receipt": null,
+      "partial_evidence_present": [],
+      "reason": "no closure receipt \u2014 UNKNOWN, not closed"
+    },
+    {
+      "programme": "wreck",
+      "state": "PENDING",
+      "receipt": null,
+      "partial_evidence_present": [],
+      "reason": "no closure receipt \u2014 UNKNOWN, not closed"
+    },
+    {
+      "programme": "gate4",
+      "state": "CLOSED",
+      "receipt": "/home/hatch/workspace/praxis-janitor/doomsday-activation/receipts/gate4.json",
+      "partial_evidence_present": [],
+      "evidence_checked": [
+        "/home/hatch/workspace/wreck/decisions/gate4-la-f02-f05.decision.json",
+        "/home/hatch/workspace/wreck/decisions/gate4-la-f03.decision.json",
+        "/home/hatch/workspace/wreck/decisions/gate4-la-f04.decision.json",
+        "/home/hatch/workspace/wreck/decisions/gate4-la-f06.decision.json",
+        "/home/hatch/workspace/wreck/decisions/gate4-la-f07.decision.json",
+        "/home/hatch/workspace/wreck/decisions/gate4-la-f08.decision.json",
+        "/home/hatch/workspace/wreck/decisions/gate4-la-f09.decision.json",
+        "/home/hatch/workspace/wreck/decisions/gate4-la-f10.decision.json",
+        "/home/hatch/workspace/wreck/decisions/gate4-closure-item2-capindex.decision.json",
+        "/home/hatch/workspace/wreck/decisions/gate4-closure-item4-mutants.decision.json",
+        "/home/hatch/workspace/wreck/decisions/gate4-closure-final-head.decision.json",
+        "/home/hatch/workspace/wreck/decisions/gate4-closure-final-head-identical-inputs.decision.json",
+        "/home/hatch/workspace/wreck/decisions/gate4-closure-final-head-identical-inputs-v3.decision.json",
+        "/home/hatch/workspace/wreck/hidden_files/gate4-transfer-report.md"
+      ],
+      "evidence_missing": [],
+      "reason": "closure receipt verified against evidence paths"
+    },
+    {
+      "programme": "release-verification",
+      "state": "PENDING",
+      "receipt": null,
+      "partial_evidence_present": [
+        "/home/hatch/workspace/sun-eater/closure-matrix.jsonl"
+      ],
+      "reason": "no closure receipt \u2014 UNKNOWN, not closed"
+    }
+  ],
+  "all_closed": false,
+  "activated": false
+}

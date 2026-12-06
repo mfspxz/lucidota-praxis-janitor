@@ -1,0 +1,5 @@
+target/
+**/target/
+praxis-graph.sqlite
+__pycache__/
+*.pyc
