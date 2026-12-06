@@ -1,0 +1,603 @@
+{
+ "envelope_id": "cb9c6ea2b28446c3e28bba71eaf0d50bfb6bb4bfa9bd17ac25a6b1f3c6ed5560",
+ "task_id": "demo-a-worklease-cancel-seam",
+ "resolved_at": "2026-12-01T13:18:49Z",
+ "resolver": "context_resolver.py/1.0",
+ "target": {
+  "repo": "/home/hatch/workspace/organelles",
+  "crate": "crates/guardwire-graph",
+  "capability_query": "Durable work leases",
+  "capability_id_query": null,
+  "pain_class": null
+ },
+ "items": {
+  "task": {
+   "value": {
+    "assignment_path": "/home/hatch/workspace/praxis-janitor/examples/task-worklease-cancel-seam.md",
+    "assignment_sha256": "3d586b588642e5d6b0063aa2f938078bc289285684085f7ab746c08e0d84ef99",
+    "assignment_text": "# TASK BRIEF \u2014 worklease/cancel seam 5.5 fix verification (demonstration assignment)\n\nVerify the dogfood wave-2 finding 5.5 fix in the guardwire-graph\nworklease/cancel seam (organelles/crates/guardwire-graph/src/worklease.rs,\nreceipts.rs, bin/dispatcher.rs) once the cargo registry sources are\nrestored, and re-run the prepared proof harness\n(sun-eater/integration/scratch/dogfood-w2-fix55/run-fix55-tests.sh,\ncases B1\u2013B5 plus the enforcement-coverage harness at 80/80).\n\nAcceptance criteria (executable predicates):\n- B1: cancel replay against a Queued (post-cancel) item writes no token,\n  records at most one intent per epoch, and the item's next attempt\n  survives without a fresh cancel.\n- B2: a planted pre-fix \"none\" token is refused at consumption with a\n  receipted Denied.\n- B3: a foreign principal's replayed cancel is refused (exit 2) before\n  any cancellation_request is written.\n- B4: live-lease cancel replay inside the kill grace yields exactly one\n  cancellation_request and a byte-identical token.\n- B5: a never-claimed Queued item takes an intent-only cancel that then\n  principal-binds against a foreign cancel.\n- Enforcement harness re-run: 80/80 assertions PASS against the rebuilt\n  binary.\n\nProhibitions: no git commits; no destructive git operations; no\ndeletions; no Drive uploads; scratch state only \u2014 never the live\ndogfood state; do not claim the fix verified on any evidence weaker\nthan the harness output above.\n"
+   },
+   "status": "RESOLVED",
+   "source": "examples/task-worklease-cancel-seam.md",
+   "source_revision": "3d586b588642e5d6b0063aa2f938078bc289285684085f7ab746c08e0d84ef99",
+   "resolved_by": "lookup",
+   "invalidates_on": "operator correction or superseding directive",
+   "on_unknown": "BLOCK",
+   "note": "Assignment copied verbatim, never paraphrased (schema item 1)."
+  },
+  "repo": {
+   "value": {
+    "toplevel": "/home/hatch/workspace/organelles",
+    "remotes": [
+     "(fetch)",
+     "(push)",
+     "https://github.com/mfspxz/lucidota-organelles.git",
+     "origin"
+    ],
+    "registry_owner": "guardwire-graph",
+    "registry_paths": [
+     "organelles/crates/guardwire-graph/src/worklease.rs (new)",
+     "organelles/crates/guardwire-graph/src/receipts.rs (KIND_CANCELLATION_REQUEST, KIND_TERMINATION_VERIFIED + record fns)",
+     "organelles/crates/guardwire-graph/src/bin/dispatcher.rs (workrun supervisor + worker; cancel mode)",
+     "organelles/crates/ref-lease-queue (consumed unmodified: LeaseQueue<SqliteStore, SystemClock>, pure API + sqlite feature only)"
+    ]
+   },
+   "status": "RESOLVED",
+   "source": ".git of target + capability registry",
+   "source_revision": "641e58dd5db95914166943c6a69447517d412438",
+   "resolved_by": "command",
+   "invalidates_on": "repo moved/renamed, registry superseded",
+   "on_unknown": "BLOCK",
+   "note": "capability registry record(s) name paths under owner 'guardwire-graph'"
+  },
+  "worktree": {
+   "value": {
+    "toplevel": "/home/hatch/workspace/organelles",
+    "branch": "pipe-wave/ci-repair",
+    "head": "641e58dd5db95914166943c6a69447517d412438",
+    "dirty_scope": "crates/guardwire-graph",
+    "dirty_entries": 1,
+    "dirty_sample": [
+     "?? crates/guardwire-graph/"
+    ],
+    "worktrees": 4,
+    "inventory_snapshot": {
+     "dirty_state": 49,
+     "is_git": true,
+     "kind": "source",
+     "last_modified": "2026-12-01T10:10:20.505620+00:00",
+     "logical_bytes": 3510618245,
+     "owner": "lucidota-organelles",
+     "path": "/home/hatch/workspace/organelles",
+     "preservation": "REQUIRED"
+    }
+   },
+   "status": "RESOLVED",
+   "source": "live git state + janitor-inventory.jsonl",
+   "source_revision": "641e58dd5db95914166943c6a69447517d412438",
+   "resolved_by": "command",
+   "invalidates_on": "HEAD moves, dirty count changes",
+   "on_unknown": "BLOCK",
+   "note": "JANITOR inventory snapshot for this repo: dirty_state=49 (porcelain count at inventory time), kind=source. Live git wins on disagreement (schema item 3). DISAGREEMENT RECORDED: inventory count 49 vs live scoped count 1 (different scope/time; live value is authoritative)."
+  },
+  "language_version": {
+   "value": {
+    "edition": "2021",
+    "rust_version_req": null,
+    "toolchain_file": null,
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "manifest_read": "/home/hatch/workspace/organelles/crates/guardwire-graph/Cargo.toml"
+   },
+   "status": "RESOLVED",
+   "source": "repo manifests + rustc --version",
+   "source_revision": "2cf7607751ca34bf7080102d2a8ff835e5ccd76481d78ef8787197557b16f9b3",
+   "resolved_by": "lookup",
+   "invalidates_on": "manifest or toolchain file changes",
+   "on_unknown": "BLOCK",
+   "note": "Manifest wins over ambient toolchain (schema item 4)."
+  },
+  "paradigm": {
+   "value": null,
+   "status": "UNRESOLVED",
+   "source": "no estate paradigm index exists",
+   "source_revision": null,
+   "resolved_by": "lookup",
+   "invalidates_on": "architecture doc revision, major refactor",
+   "on_unknown": "PROCEED",
+   "note": "Missing mechanism: CONTEXT-ENVELOPE item 5 is schema-only and permits inference; this resolver is deterministic-only and performs no inference, so the item stays UNRESOLVED rather than guessed."
+  },
+  "architecture": {
+   "value": {
+    "registry_owner": "guardwire-graph",
+    "registry_paths": [
+     "organelles/crates/guardwire-graph/src/worklease.rs (new)",
+     "organelles/crates/guardwire-graph/src/receipts.rs (KIND_CANCELLATION_REQUEST, KIND_TERMINATION_VERIFIED + record fns)",
+     "organelles/crates/guardwire-graph/src/bin/dispatcher.rs (workrun supervisor + worker; cancel mode)",
+     "organelles/crates/ref-lease-queue (consumed unmodified: LeaseQueue<SqliteStore, SystemClock>, pure API + sqlite feature only)"
+    ],
+    "crate_description": "The composition crate of the composed organism (WIRING-DESIGN \u00a72): depended on by nothing, it owns the host boundary \u2014 HostConfig construction, run-request admission (ScenarioWork only, \u00a756 allowlist), and host-side assembly of everything the ref-guards kernel pipeline needs \u2014 and links the graphapp substrate the guarded executor will drive. Secrets, clocks, grants and resource policy live here at the host layer, never in run data."
+   },
+   "status": "RESOLVED",
+   "source": "capability registry record + crate manifest",
+   "source_revision": "cb43b251760473375789b7c7add733eacba001ae1a674a879aca88b96f572306",
+   "resolved_by": "lookup",
+   "invalidates_on": "composition manifest change, registry supersession",
+   "on_unknown": "PROCEED",
+   "note": "Layer taken from the registry record's owner/paths and the crate's own manifest description. Schema item 6 BLOCKs only for creating a new component/layer at a guessed layer."
+  },
+  "capability": {
+   "value": {
+    "matches": [
+     {
+      "id": "e79731386c68a52a3fb38c1723b20f3bb2fb7f33a721045f6bb1ef8f3be5afee",
+      "name": "Durable work leases + governed cancellation (workrun/cancel seam: worklease composition over ref-lease-queue, termination_verified receipts)",
+      "owner": "guardwire-graph",
+      "ladder": "INTEGRATION-VERIFIED",
+      "last_verified": "2026-12-01",
+      "record_hash": "cb43b251760473375789b7c7add733eacba001ae1a674a879aca88b96f572306",
+      "paths": [
+       "organelles/crates/guardwire-graph/src/worklease.rs (new)",
+       "organelles/crates/guardwire-graph/src/receipts.rs (KIND_CANCELLATION_REQUEST, KIND_TERMINATION_VERIFIED + record fns)",
+       "organelles/crates/guardwire-graph/src/bin/dispatcher.rs (workrun supervisor + worker; cancel mode)",
+       "organelles/crates/ref-lease-queue (consumed unmodified: LeaseQueue<SqliteStore, SystemClock>, pure API + sqlite feature only)"
+      ]
+     }
+    ]
+   },
+   "status": "RESOLVED",
+   "source": "/home/hatch/workspace/capability-registry/registry.jsonl",
+   "source_revision": "af41eaab498a646b2ca92e158eb1d9bc6fa5d3999527f80dbf47826e0a4f6530",
+   "resolved_by": "lookup",
+   "invalidates_on": "registry record hash changes, source at paths changes",
+   "on_unknown": "BLOCK",
+   "note": "Indexed lookup over the 295-record registry (exact name match preferred over substring)."
+  },
+  "interface_contract": {
+   "value": {
+    "callers": [
+     "dispatcher workrun/cancel modes (the seam's only consumers; worklease is consumed nowhere else)"
+    ],
+    "io_in": "dispatcher workrun --config --ledger --leases --work-id --duration-ms [--stubborn true] and cancel --config --ledger --leases --work-id [--reason]; host-stated work_lease {lease_ms, cancel_grace_ms, max_attempts} from host config (never defaulted); cancel token = durable file (tmp + fsync + rename + dir fsync) in the host cancel directory naming the live lease",
+    "io_out": "the worker publishes its effect artifact only through lease completion (publish = ref-lease-queue complete: holder identity + expiry re-checked first); the supervisor appends a PL termination_verified record {work_id, lease_id, cause, death, effect_published, lease_state} only after wait() reaps the worker and the lease is fenced; cancel appends a PL cancellation_request record {work_id, lease_id} and refuses unknown work items (exit 1); exit codes 0 completed/cooperative, 2 cancelled-killed, 3 crashed, 4 fenced worker",
+    "symbols": [
+     "WorkLeases::{register, claim, heartbeat, publish, retire, reap, get}",
+     "write_cancel_token",
+     "record_cancellation_request",
+     "record_termination_verified",
+     "GUARDWIRE_DISPATCHER_WORK_CHILD / _WORK_CRASH_MS / _WORK_PAUSE_MS (env-only fault injection)"
+    ]
+   },
+   "status": "RESOLVED",
+   "source": "capability registry record e79731386c68a52a",
+   "source_revision": "cb43b251760473375789b7c7add733eacba001ae1a674a879aca88b96f572306",
+   "resolved_by": "lookup",
+   "invalidates_on": "interface symbols change, consumer change",
+   "on_unknown": "BLOCK",
+   "note": "Registry I/O fields; source remains authoritative where they disagree (schema item 8). IX cross-check not run by this resolver."
+  },
+  "dependencies": {
+   "value": {
+    "lockfile": "/home/hatch/workspace/organelles/Cargo.lock",
+    "direct_deps": [
+     {
+      "name": "fabric-dispatch",
+      "requirement": "{ path = \"../../../dispatch-fabric/crates/fabric-dispatch\" }",
+      "pinned": "0.1.0"
+     },
+     {
+      "name": "fabric-types",
+      "requirement": "{ path = \"../../../dispatch-fabric/crates/fabric-types\" }",
+      "pinned": "0.1.0"
+     },
+     {
+      "name": "graphapp",
+      "requirement": "{ path = \"../../../kernel-bench/graphapp\", features = [\"governed\"] }",
+      "pinned": "0.1.0"
+     },
+     {
+      "name": "hex",
+      "requirement": "{ workspace = true }",
+      "pinned": "0.4.3",
+      "workspace_requirement": "\"0.4\""
+     },
+     {
+      "name": "host-boundary",
+      "requirement": "{ path = \"../host-boundary\" }",
+      "pinned": "1.0.0"
+     },
+     {
+      "name": "landlock",
+      "requirement": "\"0.4\"",
+      "pinned": "0.4.7"
+     },
+     {
+      "name": "libc",
+      "requirement": "\"0.2\"",
+      "pinned": "0.2.190"
+     },
+     {
+      "name": "pl",
+      "requirement": "{ path = \"../../../proof-ledger/rs\" }",
+      "pinned": "0.1.0"
+     },
+     {
+      "name": "ref-guards",
+      "requirement": "{ path = \"../ref-guards\" }",
+      "pinned": "1.0.0"
+     },
+     {
+      "name": "ref-lease-queue",
+      "requirement": "{ path = \"../ref-lease-queue\", default-features = false, features = [\"sqlite\"] }",
+      "pinned": "1.0.0"
+     },
+     {
+      "name": "seccompiler",
+      "requirement": "\"0.5\"",
+      "pinned": "0.5.0"
+     },
+     {
+      "name": "serde_json",
+      "requirement": "{ workspace = true }",
+      "pinned": "1.0.151",
+      "workspace_requirement": "\"1\""
+     }
+    ]
+   },
+   "status": "RESOLVED",
+   "source": "Cargo.lock + crate/workspace manifests",
+   "source_revision": "4a7c85ca128a216a6ba4428501f8c4c2c9d68fae7e68a9fcd3322349adc00222",
+   "resolved_by": "lookup",
+   "invalidates_on": "lockfile hash change",
+   "on_unknown": "BLOCK",
+   "note": "Versions are the lockfile's pinned set, never re-resolved (schema item 9)."
+  },
+  "domain": {
+   "value": null,
+   "status": "UNRESOLVED",
+   "source": "no per-task domain-resolution index exists",
+   "source_revision": null,
+   "resolved_by": "lookup",
+   "invalidates_on": "manual revision, ontology supersession",
+   "on_unknown": "PROCEED",
+   "note": "Missing mechanism: ontology doctrine (GO-50 / CO-25 / D-25 / IO-25, SOUL.md s1) exists as prose, not as a queryable per-task source. PRAXIS graph v1 indexes knowledge but does not yet resolve a task's domain. Caveat from schema item 10: where the domain carries regulated/preservation semantics, UNKNOWN domain rules BLOCK mutation."
+  },
+  "environment": {
+   "value": {
+    "uname": "Linux 7.0.0-44-generic x86_64",
+    "filesystem": "btrfs",
+    "fs_total_B": 268417609728,
+    "fs_used_B": 153942007808,
+    "fs_avail_B": 112346521600,
+    "meminfo": {
+     "MemTotal": "8124612 kB",
+     "MemAvailable": "2504856 kB",
+     "SwapTotal": "1048572 kB",
+     "SwapFree": "579524 kB"
+    },
+    "boot_id": "94272edb-6f2c-4f6a-ac98-f3bb1e23a241"
+   },
+   "status": "RESOLVED",
+   "source": "host measurement (uname/df/stat//proc)",
+   "source_revision": "94272edb-6f2c-4f6a-ac98-f3bb1e23a241",
+   "resolved_by": "command",
+   "invalidates_on": "host/VM replacement, mount change",
+   "on_unknown": "BLOCK",
+   "note": "Measured on the actual target host at resolution time (schema item 11)."
+  },
+  "standards": {
+   "value": {
+    "documents": [
+     {
+      "path": "/home/hatch/SOUL.md",
+      "role": "constitution (live SOUL.md)",
+      "sha256": "1630bb97fa1441a5d574b487c0cbd64188292c92585f51d1a077dddbc44e814d"
+     },
+     {
+      "path": "/home/hatch/AGENTS.md",
+      "role": "estate lessons",
+      "sha256": "a819b52abfd5f7dc67ff83ac72c3641f494b3d40bbd61db34f24e4e64ce4844f"
+     },
+     {
+      "path": "/home/hatch/workspace/praxis-janitor/PRAXIS-JANITOR-DIRECTIVE.md",
+      "role": "PRAXIS x JANITOR directive",
+      "sha256": "397372ae2bbd79c2dce4581d3aa0f253e64b7af6422ca1c676f11c97d60086c4"
+     },
+     {
+      "path": "/home/hatch/workspace/praxis-janitor/RUST-69.md",
+      "role": "Rust 69 points (SOUL s15)",
+      "sha256": "36161c7d59d6658d9f31f34de2f66382d8ddd2cb3a8afddad9088481e95efd49"
+     }
+    ]
+   },
+   "status": "RESOLVED",
+   "source": "named document list (schema item 12)",
+   "source_revision": "6fa0ddd8a0420a9cbdbce7814f49df3fcfe5de9f0cfd3b30513300e54ce60212",
+   "resolved_by": "lookup",
+   "invalidates_on": "any named document's revision change",
+   "on_unknown": "PROCEED",
+   "note": "Lookup over a named document list, never a corpus dump; absence of a task-specific standard never suspends SOUL.md."
+  },
+  "known_failure_modes": {
+   "value": {
+    "matched_classes": [
+     {
+      "class_id": "AM-08",
+      "class_name": "auth-or-provider-config",
+      "count_unmapped": 125,
+      "verification_status": "INTEGRATION-VERIFIED",
+      "prevention_fit": "PARTIAL",
+      "matched_by": "taxonomy lane_note/acceptance_test names this crate"
+     }
+    ],
+    "residual": {
+     "class_id": "AM-99",
+     "count_unmapped": 3737,
+     "meaning": "no named class fits; explicit residual"
+    }
+   },
+   "status": "RESOLVED",
+   "source": "/home/hatch/workspace/sun-eater/pain-taxonomy.jsonl",
+   "source_revision": "f1b5d510956b86f0d2f047aff716bd5ebb041ff744c1947f24a8dc39e0740b76",
+   "resolved_by": "lookup",
+   "invalidates_on": "taxonomy revision, new classified Pain records",
+   "on_unknown": "PROCEED",
+   "note": "A class is closed only by demonstrated enforcement on the execution path (directive s7); verification_status is the taxonomy row's own value, not this resolver's claim."
+  },
+  "verification": {
+   "value": {
+    "registry_tests": [
+     "P10 lane scratch dogfood (run-p10-tests.sh, one PL chain, 14 records, live state untouched): cooperative cancel (worker stops, publishes nothing, cause cancelled-cooperative); stubborn worker killed after the 1500 ms grace (cancelled-killed, termination still verified + receipted); holder crash (SIGABRT) \u2192 item re-claimed attempt 2 and COMPLETED with the effect existing exactly once; stalled holder fenced (heartbeat refused 'not the lease holder', exit 4, published nothing; successor's effect is the single artifact); dispatcher verify PASS by a separate process",
+     "P10 independent audit (suneater-p10-audit-report.md): full source read of worklease.rs, the queue's claim/heartbeat/complete/fail/reap gate and the CAS store; run-p10-tests.sh re-run from a wiped state in auditor-owned scratch \u2014 ALL PASS; record-level inspection of the PL chain, per-item lease stores and effect out-dir",
+     "audit suite re-runs: ref-lease-queue 23/23 (incl. claim_is_single_winner_under_parallel_race, sqlite_cross_instance_claim_race_has_one_winner, sqlite_file_survives_reopen_with_lease_intact); guardwire-graph 65/65"
+    ],
+    "test_files": [],
+    "ladder": "SOUL.md s7 evidence states; required grade comes from the task's risk class, never a fixed count"
+   },
+   "status": "RESOLVED",
+   "source": "registry record tests field + repo test tree",
+   "source_revision": "cb43b251760473375789b7c7add733eacba001ae1a674a879aca88b96f572306",
+   "resolved_by": "lookup",
+   "invalidates_on": "test tree change, registry record change",
+   "on_unknown": "BLOCK",
+   "note": "BLOCK applies to promotion/claiming completion, not to doing the work (schema item 14)."
+  },
+  "resource_constraints": {
+   "value": {
+    "headroom_measured_now": {
+     "fs_avail_B": 112346521600,
+     "mem_available": "2504856 kB"
+    },
+    "series_latest_sample": {
+     "ts_utc": "2026-12-01T11:41:54Z",
+     "fs_total": 268417609728,
+     "fs_used": 162586763264,
+     "fs_avail": 104147312640,
+     "ram_total": 8319602688,
+     "ram_avail": 1737994240,
+     "swap_used": 427646976,
+     "load1": 2.63
+    },
+    "predicted_demand": null
+   },
+   "status": "UNKNOWN-BLOCK",
+   "source": "RESOURCE-BASELINE.md + resource-series.jsonl + live df",
+   "source_revision": "94272edb-6f2c-4f6a-ac98-f3bb1e23a241",
+   "resolved_by": "command",
+   "invalidates_on": "every new series sample",
+   "on_unknown": "BLOCK",
+   "note": "Headroom is measured, but predicted demand for this task is UNKNOWN: no per-workload measured-run index exists. Directive s9: unknown demand admits only a bounded measurement run, never unrestricted execution. No fixed thresholds are used."
+  },
+  "authority_limits": {
+   "value": {
+    "reserved_actions_requiring_explicit_authorization": [
+     "Spending and purchases.",
+     "Public communications.",
+     "Secret rotation or disclosure.",
+     "Irreversible external actions.",
+     "Destruction of durable material.",
+     "Constitutional amendments.",
+     "Expansion of privileged execution scope."
+    ],
+    "rule": "the narrower of standing rules (SOUL.md) and the task assignment wins; authority is never inferred from capability"
+   },
+   "status": "RESOLVED",
+   "source": "/home/hatch/SOUL.md",
+   "source_revision": "1630bb97fa1441a5d574b487c0cbd64188292c92585f51d1a077dddbc44e814d",
+   "resolved_by": "lookup",
+   "invalidates_on": "operator instruction, assignment change",
+   "on_unknown": "BLOCK",
+   "note": "Reserved-action list extracted by bounded section read of the live SOUL.md (s2.4)."
+  },
+  "preservation": {
+   "value": {
+    "repo_record": {
+     "dirty_state": 49,
+     "is_git": true,
+     "kind": "source",
+     "last_modified": "2026-12-01T10:10:20.505620+00:00",
+     "logical_bytes": 3510618245,
+     "owner": "lucidota-organelles",
+     "path": "/home/hatch/workspace/organelles",
+     "preservation": "REQUIRED"
+    },
+    "crate_record": null,
+    "default_rule": "unknown provenance => preservation REQUIRED (directive s12); disk pressure is never deletion authority"
+   },
+   "status": "RESOLVED",
+   "source": "/home/hatch/workspace/praxis-janitor/janitor-inventory.jsonl",
+   "source_revision": "a93fcc7102a86c714718c91ce613023ef14b8b92af6a610b6be95a704ad6998a",
+   "resolved_by": "lookup",
+   "invalidates_on": "inventory refresh, dirty-state change",
+   "on_unknown": "BLOCK",
+   "note": "Preservation class read from the JANITOR inventory; live dirty state is item 3."
+  },
+  "external_resources": {
+   "value": {
+    "resources": [
+     {
+      "resource": "Groq",
+      "ladder_status": "VERIFIED",
+      "evidence_cell": "**VERIFIED** \u2014 authenticated `GET /models` returned 12 models (llama-prompt-guard, gpt-oss-20b/120b, qwen3.6/3.8, whisper-large-v3 + turbo, orpheus TTS, allam-2"
+     },
+     {
+      "resource": "Cerebras",
+      "ladder_status": "VERIFIED",
+      "evidence_cell": "**VERIFIED** \u2014 authenticated `GET /models` returned 2 models (gpt-oss-120b, qwen-3.8-27b)"
+     },
+     {
+      "resource": "NVIDIA NIM",
+      "ladder_status": "VERIFIED",
+      "evidence_cell": "**VERIFIED** \u2014 authenticated `GET /v1/models` returned a large catalogue incl. embedding models (nemotron-3.5-embed-1b/8b, nv-embedqa) and chat models (nemotron"
+     },
+     {
+      "resource": "Mistral",
+      "ladder_status": "OTHER",
+      "evidence_cell": "ACCESSIBLE + provider reached; **not currently available** \u2014 probe completion returned **HTTP 429** (stopped there per rule, no retry)"
+     },
+     {
+      "resource": "Exchange** (lucidota-exchange, own worker)",
+      "ladder_status": "UNKNOWN",
+      "evidence_cell": "DISCOVERED + historically verified (2026-10-07: /v1/health ok, v0.6.11, 32 resources); **CURRENTLY AVAILABLE: UNKNOWN today** \u2014 both probes failed before reachi"
+     },
+     {
+      "resource": "ai-router** (own worker)",
+      "ladder_status": "UNKNOWN",
+      "evidence_cell": "DISCOVERED; **availability UNKNOWN today**"
+     },
+     {
+      "resource": "BlinkInbox",
+      "ladder_status": "OTHER",
+      "evidence_cell": "Route ACCESSIBLE (provider answered), **credential REJECTED** \u2014 HTTP 401 `invalid_api_key` (\"invalid or revoked\")"
+     },
+     {
+      "resource": "DeepSeek",
+      "ladder_status": "UNKNOWN",
+      "evidence_cell": "ACCESSIBLE (connector + credential registered); **availability UNKNOWN** \u2014 models-list probe died in egress tunnel 403; the bundled verify script's second step "
+     },
+     {
+      "resource": "Cohere",
+      "ladder_status": "UNKNOWN",
+      "evidence_cell": "DISCOVERED; **availability UNKNOWN** \u2014 tiny trial chat died in TCP connect (egress) before reaching provider"
+     },
+     {
+      "resource": "OpenRouter",
+      "ladder_status": "UNKNOWN",
+      "evidence_cell": "DISCOVERED; **availability UNKNOWN** \u2014 models list response truncated mid-body by the egress proxy (IncompleteRead); the purpose-built probe tool hit authd 403 "
+     },
+     {
+      "resource": "Gemini Enterprise / Gemini API",
+      "ladder_status": "UNKNOWN",
+      "evidence_cell": "DISCOVERED; **availability UNKNOWN** \u2014 probe failed *locally*: the `ge` venv lacks the `google.oauth2` module, provider never reached"
+     },
+     {
+      "resource": "Cloudflare",
+      "ladder_status": "UNKNOWN",
+      "evidence_cell": "ACCESSIBLE (connector registered, extensive CLI surface: workers, D1, KV, R2, Workers AI); **availability UNKNOWN today** \u2014 KV ns-list probe failed at the crede"
+     },
+     {
+      "resource": "Notion External Agents",
+      "ladder_status": "UNKNOWN",
+      "evidence_cell": "ACCESSIBLE (registered); **not verifiable from sandbox** \u2014 authd 403: \"credentials are not available to the sandbox; use the connector's privsep tool\""
+     },
+     {
+      "resource": "Mem0 MCP",
+      "ladder_status": "UNKNOWN",
+      "evidence_cell": "ACCESSIBLE (registered); **not verifiable from sandbox** \u2014 same authd 403 on `list-tools` handshake"
+     },
+     {
+      "resource": "Scram app API",
+      "ladder_status": "UNKNOWN",
+      "evidence_cell": "DISCOVERED; **not verifiable from sandbox** \u2014 failed at credential-surrogate step; also no defined app endpoint name is known, so even a delivered probe would b"
+     },
+     {
+      "resource": "Decodo** (Web Data API)",
+      "ladder_status": "UNKNOWN",
+      "evidence_cell": "DISCOVERED + ACCESSIBLE (registered); **deliberately not probed** \u2014 every documented operation (scrape/search/map/crawl) is a per-request billed call and no fre"
+     },
+     {
+      "resource": "PixelLab MCP",
+      "ladder_status": "UNKNOWN",
+      "evidence_cell": "DISCOVERED only \u2014 **not connected** (no API token registered)"
+     },
+     {
+      "resource": "Secure Vault website logins",
+      "ladder_status": "UNKNOWN",
+      "evidence_cell": "DISCOVERED only as *API* resources: Hugging Face, Kaggle, Reddit, Substack logins exist, but they are website username/password logins, not API credentials; no "
+     },
+     {
+      "resource": "Platform connectors** (system, connected per connector index)",
+      "ladder_status": "OTHER",
+      "evidence_cell": "ACCESSIBLE by platform attestation (connected; not individually probed \u2014 they are Muse-managed and probing each would waste rate limits for no \u00a72 signal)"
+     }
+    ],
+    "verified_by_invocation": [
+     "Groq",
+     "Cerebras",
+     "NVIDIA NIM"
+    ],
+    "policy": "a resource is usable only at VERIFIED status for the workload class; secrets, operator data, ledger/memory and unpublished source never leave (EXTERNAL-RESOURCES.md confidentiality screen)"
+   },
+   "status": "RESOLVED",
+   "source": "/home/hatch/workspace/praxis-janitor/EXTERNAL-RESOURCES.md",
+   "source_revision": "2d910a88d46fea6a08bd2af448f4d476984f9aaf13f0d01a4e3c9076d8bc1999",
+   "resolved_by": "lookup",
+   "invalidates_on": "any failed invocation, quota/ladder re-test, policy change",
+   "on_unknown": "BLOCK",
+   "note": "Statuses are the 2026-12-01 report's own dated claims; VERIFIED decays and is re-earned by invocation (directive s2). This resolver did not re-invoke any resource."
+  },
+  "escalation_conditions": {
+   "value": {
+    "standing_triggers": [
+     "material contradiction between resolved items (never silently resolved)",
+     "authority boundary (item 16)",
+     "preservation conflict (item 17)",
+     "resource admission failure (item 15)",
+     "verification impossibility (item 14)"
+    ],
+    "triggers_detected_now": [
+     "BLOCK-unknown item present: resource_constraints",
+     "worktree: inventory snapshot disagrees with live git state"
+    ]
+   },
+   "status": "RESOLVED",
+   "source": "mechanical comparison over items 1-18",
+   "source_revision": null,
+   "resolved_by": "mechanical",
+   "invalidates_on": "directive/SOUL revision",
+   "on_unknown": "PROCEED",
+   "note": "Detection is a deterministic comparison (schema item 19); a detected trigger with unknown severity escalates."
+  },
+  "unknowns": {
+   "value": {
+    "unknown_set": [
+     {
+      "item": "paradigm",
+      "status": "UNRESOLVED",
+      "on_unknown": "PROCEED",
+      "reason": "Missing mechanism: CONTEXT-ENVELOPE item 5 is schema-only and permits inference; this resolver is deterministic-only and performs no inference, so the item stays UNRESOLVED rather than guessed."
+     },
+     {
+      "item": "domain",
+      "status": "UNRESOLVED",
+      "on_unknown": "PROCEED",
+      "reason": "Missing mechanism: ontology doctrine (GO-50 / CO-25 / D-25 / IO-25, SOUL.md s1) exists as prose, not as a queryable per-task source. PRAXIS graph v1 indexes knowledge but does not yet resolve a task's domain. Caveat from schema item 10: where the domain carries regulated/preservation semantics, UNKNOWN domain rules BLOCK mutation."
+     },
+     {
+      "item": "resource_constraints",
+      "status": "UNKNOWN-BLOCK",
+      "on_unknown": "BLOCK",
+      "reason": "Headroom is measured, but predicted demand for this task is UNKNOWN: no per-workload measured-run index exists. Directive s9: unknown demand admits only a bounded measurement run, never unrestricted execution. No fixed thresholds are used."
+     }
+    ]
+   },
+   "status": "RESOLVED",
+   "source": "the envelope itself (derived)",
+   "source_revision": null,
+   "resolved_by": "mechanical",
+   "invalidates_on": "any item's status change",
+   "on_unknown": "PROCEED",
+   "note": "Derived set, recomputed at resolution; never edited directly."
+  }
+ },
+ "valid": false
+}
